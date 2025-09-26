@@ -1,0 +1,48 @@
+{
+  "canvas": {
+    "width": 2000,
+    "height": 1500
+  },
+
+  "systems": [
+    {
+      "id": "RPRO",
+      "name": "RPRO",
+      "x": 900,
+      "y": 400,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "BC",
+      "name": "BC",
+      "x": 1350,
+      "y": 400,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "NAV",
+      "name": "NAV",
+      "x": 1350,
+      "y": 600,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "DWH",
+      "name": "DWH",
+      "x": 1350,
+      "y": 800,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    }
+  ],
+
+  "flows": [
+  ]
+}

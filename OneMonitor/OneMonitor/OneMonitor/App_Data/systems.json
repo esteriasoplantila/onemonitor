@@ -1,0 +1,21 @@
+{
+  "canvas": { "width": 1600, "height": 900 },
+  "systems": [
+    { "id": "A", "name": "System A", "logo": "~/Content/logos/system-a.png", "x": 80,  "y": 120, "w": 260, "h": 80 },
+    { "id": "B", "name": "System B", "logo": "~/Content/logos/system-b.png", "x": 520, "y": 220, "w": 420, "h": 120 },
+    { "id": "C", "name": "System C", "logo": "~/Content/logos/system-c.png", "x": 1120, "y": 60,  "w": 280, "h": 100 },
+    { "id": "D", "name": "System D", "logo": "~/Content/logos/system-d.png", "x": 1120, "y": 260, "w": 280, "h": 100 },
+    { "id": "E", "name": "System E", "logo": "~/Content/logos/system-e.png", "x": 1120, "y": 460, "w": 280, "h": 100 },
+    { "id": "X", "name": "Upstream X", "logo": "~/Content/logos/system-x.png", "x": 520, "y": 60,  "w": 240, "h": 80 },
+    { "id": "Y", "name": "Downstream Y", "logo": "~/Content/logos/system-y.png", "x": 600, "y": 420, "w": 240, "h": 80 }
+  ],
+  "flows": [
+    { "id": "A_B", "from": "A", "to": "B", "lineColor": "#F97316", "metricKey": "A->B", "tolerance": 0 },
+    { "id": "X_B", "from": "X", "to": "B", "lineColor": "#EF4444", "metricKey": "X->B", "tolerance": 0 },
+    { "id": "Y_B", "from": "Y", "to": "B", "lineColor": "#10B981", "metricKey": "Y->B", "tolerance": 0 },
+
+    { "id": "B_C", "from": "B", "to": "C", "lineColor": "#0EA5E9", "metricKey": "B->C", "tolerance": 0 },
+    { "id": "B_D", "from": "B", "to": "D", "lineColor": "#84CC16", "metricKey": "B->D", "tolerance": 0 },
+    { "id": "B_E", "from": "B", "to": "E", "lineColor": "#8B5CF6", "metricKey": "B->E", "tolerance": 0 }
+  ]
+}

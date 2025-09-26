@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2025-09-23T05:00:00Z",
+  "metrics": [
+    { "key": "A->B", "expected": 12450, "actual": 12450 },
+    { "key": "X->B", "expected": 3100,  "actual": 3098  },
+    { "key": "Y->B", "expected": 2200,  "actual": 2200  },
+
+    { "key": "B->C", "expected": 9800,  "actual": 9798  },
+    { "key": "B->D", "expected": 9800,  "actual": 9800  },
+    { "key": "B->E", "expected": 9800,  "actual": 9605  }
+  ]
+}

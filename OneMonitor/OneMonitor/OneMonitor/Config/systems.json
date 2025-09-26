@@ -1,0 +1,634 @@
+{
+  "canvas": {
+    "width": 2000,
+    "height": 1500
+  },
+
+  "systems": [
+    {
+      "id": "SRC1",
+      "name": "POS",
+      "x": 80,
+      "y": 80,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC2",
+      "name": "OMS",
+      "x": 80,
+      "y": 160,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC3",
+      "name": "eCom",
+      "x": 80,
+      "y": 240,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC4",
+      "name": "Loyalty",
+      "x": 80,
+      "y": 320,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC5",
+      "name": "Marketplace",
+      "x": 80,
+      "y": 400,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC6",
+      "name": "ERP-AX",
+      "x": 80,
+      "y": 480,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC7",
+      "name": "WMS",
+      "x": 80,
+      "y": 560,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC8",
+      "name": "CRM",
+      "x": 80,
+      "y": 640,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC9",
+      "name": "EmailSvc",
+      "x": 80,
+      "y": 720,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC10",
+      "name": "Kiosk",
+      "x": 80,
+      "y": 800,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC11",
+      "name": "Source 11",
+      "x": 80,
+      "y": 880,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC12",
+      "name": "Source 12",
+      "x": 80,
+      "y": 960,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC13",
+      "name": "Source 13",
+      "x": 80,
+      "y": 1040,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC14",
+      "name": "Source 14",
+      "x": 80,
+      "y": 1120,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC15",
+      "name": "Source 15",
+      "x": 80,
+      "y": 1200,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC16",
+      "name": "Source 16",
+      "x": 80,
+      "y": 1280,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC17",
+      "name": "Source 17",
+      "x": 80,
+      "y": 1360,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "SRC18",
+      "name": "Source 18",
+      "x": 80,
+      "y": 1440,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "SRC19",
+      "name": "Source 19",
+      "x": 80,
+      "y": 1520,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "SRC20",
+      "name": "Source 20",
+      "x": 80,
+      "y": 1600,
+      "w": 170,
+      "h": 56,
+      "logo": "~/Images/demo2.png"
+    },
+
+    {
+      "id": "MW1",
+      "name": "Middleware 1",
+      "x": 430,
+      "y": 240,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "MW2",
+      "name": "Middleware 2",
+      "x": 430,
+      "y": 420,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "MW3",
+      "name": "Middleware 3",
+      "x": 430,
+      "y": 600,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "MW4",
+      "name": "Middleware 4",
+      "x": 430,
+      "y": 780,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo3.png"
+    },
+    {
+      "id": "MW5",
+      "name": "Middleware 5",
+      "x": 430,
+      "y": 960,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "MW6",
+      "name": "Middleware 6",
+      "x": 430,
+      "y": 1140,
+      "w": 210,
+      "h": 66,
+      "logo": "~/Images/demo2.png"
+    },
+
+    {
+      "id": "RPRO",
+      "name": "RPRO (Core)",
+      "x": 900,
+      "y": 850,
+      "w": 330,
+      "h": 120,
+      "logo": "~/Images/demo3.png"
+    },
+
+    {
+      "id": "DWH",
+      "name": "DWH",
+      "x": 1470,
+      "y": 700,
+      "w": 220,
+      "h": 70,
+      "logo": "~/Images/demo1.png"
+    },
+    {
+      "id": "BC",
+      "name": "BC",
+      "x": 1470,
+      "y": 850,
+      "w": 220,
+      "h": 70,
+      "logo": "~/Images/demo2.png"
+    },
+    {
+      "id": "NAV",
+      "name": "NAV",
+      "x": 1470,
+      "y": 1000,
+      "w": 220,
+      "h": 70,
+      "logo": "~/Images/demo3.png"
+    }
+  ],
+
+  "flows": [
+    {
+      "from": "SRC1",
+      "to": "MW1",
+      "sourceId": "SRC1",
+      "color": "#1f77b4"
+    },
+    {
+      "from": "MW1",
+      "to": "RPRO",
+      "sourceId": "SRC1",
+      "color": "#1f77b4"
+    },
+
+    {
+      "from": "SRC2",
+      "to": "MW2",
+      "sourceId": "SRC2",
+      "color": "#ff7f0e"
+    },
+    {
+      "from": "MW2",
+      "to": "RPRO",
+      "sourceId": "SRC2",
+      "color": "#ff7f0e"
+    },
+
+    {
+      "from": "SRC3",
+      "to": "MW3",
+      "sourceId": "SRC3",
+      "color": "#2ca02c"
+    },
+    {
+      "from": "MW3",
+      "to": "MW2",
+      "sourceId": "SRC3",
+      "color": "#2ca02c"
+    },
+    {
+      "from": "MW2",
+      "to": "RPRO",
+      "sourceId": "SRC3",
+      "color": "#2ca02c"
+    },
+
+    {
+      "from": "SRC4",
+      "to": "MW4",
+      "sourceId": "SRC4",
+      "color": "#d62728"
+    },
+    {
+      "from": "MW4",
+      "to": "RPRO",
+      "sourceId": "SRC4",
+      "color": "#d62728"
+    },
+
+    {
+      "from": "SRC5",
+      "to": "MW5",
+      "sourceId": "SRC5",
+      "color": "#9467bd"
+    },
+    {
+      "from": "MW5",
+      "to": "MW1",
+      "sourceId": "SRC5",
+      "color": "#9467bd"
+    },
+    {
+      "from": "MW1",
+      "to": "RPRO",
+      "sourceId": "SRC5",
+      "color": "#9467bd"
+    },
+
+    {
+      "from": "SRC6",
+      "to": "MW6",
+      "sourceId": "SRC6",
+      "color": "#8c564b"
+    },
+    {
+      "from": "MW6",
+      "to": "RPRO",
+      "sourceId": "SRC6",
+      "color": "#8c564b"
+    },
+
+    {
+      "from": "SRC7",
+      "to": "MW2",
+      "sourceId": "SRC7",
+      "color": "#e377c2"
+    },
+    {
+      "from": "MW2",
+      "to": "MW4",
+      "sourceId": "SRC7",
+      "color": "#e377c2"
+    },
+    {
+      "from": "MW4",
+      "to": "RPRO",
+      "sourceId": "SRC7",
+      "color": "#e377c2"
+    },
+
+    {
+      "from": "SRC8",
+      "to": "MW3",
+      "sourceId": "SRC8",
+      "color": "#7f7f7f"
+    },
+    {
+      "from": "MW3",
+      "to": "RPRO",
+      "sourceId": "SRC8",
+      "color": "#7f7f7f"
+    },
+
+    {
+      "from": "SRC9",
+      "to": "MW1",
+      "sourceId": "SRC9",
+      "color": "#bcbd22"
+    },
+    {
+      "from": "MW1",
+      "to": "MW2",
+      "sourceId": "SRC9",
+      "color": "#bcbd22"
+    },
+    {
+      "from": "MW2",
+      "to": "MW3",
+      "sourceId": "SRC9",
+      "color": "#bcbd22"
+    },
+    {
+      "from": "MW3",
+      "to": "RPRO",
+      "sourceId": "SRC9",
+      "color": "#bcbd22"
+    },
+
+    {
+      "from": "SRC10",
+      "to": "MW4",
+      "sourceId": "SRC10",
+      "color": "#17becf"
+    },
+    {
+      "from": "MW4",
+      "to": "MW5",
+      "sourceId": "SRC10",
+      "color": "#17becf"
+    },
+    {
+      "from": "MW5",
+      "to": "RPRO",
+      "sourceId": "SRC10",
+      "color": "#17becf"
+    },
+
+    {
+      "from": "SRC11",
+      "to": "MW6",
+      "sourceId": "SRC11",
+      "color": "#4c78a8"
+    },
+    {
+      "from": "MW6",
+      "to": "MW2",
+      "sourceId": "SRC11",
+      "color": "#4c78a8"
+    },
+    {
+      "from": "MW2",
+      "to": "RPRO",
+      "sourceId": "SRC11",
+      "color": "#4c78a8"
+    },
+
+    {
+      "from": "SRC12",
+      "to": "MW5",
+      "sourceId": "SRC12",
+      "color": "#f58518"
+    },
+    {
+      "from": "MW5",
+      "to": "RPRO",
+      "sourceId": "SRC12",
+      "color": "#f58518"
+    },
+
+    {
+      "from": "SRC13",
+      "to": "MW1",
+      "sourceId": "SRC13",
+      "color": "#54a24b"
+    },
+    {
+      "from": "MW1",
+      "to": "MW4",
+      "sourceId": "SRC13",
+      "color": "#54a24b"
+    },
+    {
+      "from": "MW4",
+      "to": "RPRO",
+      "sourceId": "SRC13",
+      "color": "#54a24b"
+    },
+
+    {
+      "from": "SRC14",
+      "to": "MW2",
+      "sourceId": "SRC14",
+      "color": "#e45756"
+    },
+    {
+      "from": "MW2",
+      "to": "RPRO",
+      "sourceId": "SRC14",
+      "color": "#e45756"
+    },
+
+    {
+      "from": "SRC15",
+      "to": "MW3",
+      "sourceId": "SRC15",
+      "color": "#b279a2"
+    },
+    {
+      "from": "MW3",
+      "to": "MW6",
+      "sourceId": "SRC15",
+      "color": "#b279a2"
+    },
+    {
+      "from": "MW6",
+      "to": "RPRO",
+      "sourceId": "SRC15",
+      "color": "#b279a2"
+    },
+
+    {
+      "from": "SRC16",
+      "to": "MW4",
+      "sourceId": "SRC16",
+      "color": "#9d755d"
+    },
+    {
+      "from": "MW4",
+      "to": "RPRO",
+      "sourceId": "SRC16",
+      "color": "#9d755d"
+    },
+
+    {
+      "from": "SRC17",
+      "to": "MW5",
+      "sourceId": "SRC17",
+      "color": "#bab0ab"
+    },
+    {
+      "from": "MW5",
+      "to": "MW2",
+      "sourceId": "SRC17",
+      "color": "#bab0ab"
+    },
+    {
+      "from": "MW2",
+      "to": "MW1",
+      "sourceId": "SRC17",
+      "color": "#bab0ab"
+    },
+    {
+      "from": "MW1",
+      "to": "RPRO",
+      "sourceId": "SRC17",
+      "color": "#bab0ab"
+    },
+
+    {
+      "from": "SRC18",
+      "to": "MW6",
+      "sourceId": "SRC18",
+      "color": "#59a14f"
+    },
+    {
+      "from": "MW6",
+      "to": "MW5",
+      "sourceId": "SRC18",
+      "color": "#59a14f"
+    },
+    {
+      "from": "MW5",
+      "to": "RPRO",
+      "sourceId": "SRC18",
+      "color": "#59a14f"
+    },
+
+    {
+      "from": "SRC19",
+      "to": "MW1",
+      "sourceId": "SRC19",
+      "color": "#edc949"
+    },
+    {
+      "from": "MW1",
+      "to": "RPRO",
+      "sourceId": "SRC19",
+      "color": "#edc949"
+    },
+
+    {
+      "from": "SRC20",
+      "to": "MW2",
+      "sourceId": "SRC20",
+      "color": "#76b7b2"
+    },
+    {
+      "from": "MW2",
+      "to": "MW3",
+      "sourceId": "SRC20",
+      "color": "#76b7b2"
+    },
+    {
+      "from": "MW3",
+      "to": "MW4",
+      "sourceId": "SRC20",
+      "color": "#76b7b2"
+    },
+    {
+      "from": "MW4",
+      "to": "MW5",
+      "sourceId": "SRC20",
+      "color": "#76b7b2"
+    },
+    {
+      "from": "MW5",
+      "to": "RPRO",
+      "sourceId": "SRC20",
+      "color": "#76b7b2"
+    }
+  ]
+}

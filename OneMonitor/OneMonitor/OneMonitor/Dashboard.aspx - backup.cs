@@ -1,0 +1,172 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+using System.Web.Services;
+
+namespace OneMonitor
+{
+    public partial class Dashboard : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e) { }
+
+        // ===== Models for systems.json =====
+        public class Canvas { public int width; public int height; }
+        public class Node { public string id; public string name; public int x; public int y; public int w; public int h; public string logo; }
+        public class Flow { public string from; public string to; public string sourceId; public string color; }
+        public class Layout { public Canvas canvas; public List<Node> systems; public List<Flow> flows; }
+        public class UiLayout { public Canvas canvas; public List<Node> nodes; public List<Flow> flows; }
+
+        // ===== metrics.json (optional; used only to keep an explicit list of keys) =====
+        public class MetricsFile
+        {
+            public string updatedAt;
+            public bool autofillMissing;
+            public List<string> schema;       // DocExpected, DocActual, ExtPriceExpected, ExtPriceActual, TenderAmountExpected, TenderAmountActual, DocumentFlag, MoneyFlag
+            public List<MetricRow> metrics;   // explicit rows with "key" to disply in UI
+        }
+
+        // ===== this is the data going back to the browser for every flow edge =====
+        public class MetricRow
+        {
+            public string key { get; set; }                 // "from->to->sourceId"
+            public int DocExpected { get; set; }
+            public int DocActual { get; set; }
+            public int ExtPriceExpected { get; set; }
+            public int ExtPriceActual { get; set; }
+            public int TenderAmountExpected { get; set; }
+            public int TenderAmountActual { get; set; }
+            public int DocumentFlag { get; set; }
+            public int MoneyFlag { get; set; }
+        }
+
+        static readonly JavaScriptSerializer J = new JavaScriptSerializer();
+
+        private static string Map(string v) => System.Web.Hosting.HostingEnvironment.MapPath(v);
+        private static string StripComments(string s)
+        {
+            s = Regex.Replace(s, @"/\*[\s\S]*?\*/", "");
+            s = Regex.Replace(s, @"//.*", "");
+            return s.Trim();
+        }
+
+        // ---------- Load systems.json and fan out RPRO -> DWH/BC/NAV for each source ----------
+        [WebMethod]
+        public static UiLayout GetLayout()
+        {
+            var raw = File.ReadAllText(Map("~/Config/systems_test.json"));
+            var cfg = J.Deserialize<Layout>(StripComments(raw));
+
+            var mustNodes = new[] { "RPRO", "DWH", "BC", "NAV" };// keeping fixed as core system feel frtee ti change it if needed or other core systems
+            var ids = new HashSet<string>(cfg.systems.Select(n => n.id));
+            foreach (var id in mustNodes)
+                if (!ids.Contains(id))
+                    throw new InvalidOperationException($"systems.json missing required node '{id}'.");
+
+            var keyset = new HashSet<string>(cfg.flows.Select(f => $"{f.from}->{f.to}::{f.sourceId}"));
+            foreach (var grp in cfg.flows.GroupBy(f => f.sourceId))
+            {
+                var color = grp.First().color ?? "#4c78a8";
+                foreach (var dest in new[] { "DWH", "BC", "NAV" })
+                {
+                    var key = $"RPRO->{dest}::{grp.Key}";
+                    if (!keyset.Contains(key))
+                    {
+                        cfg.flows.Add(new Flow { from = "RPRO", to = dest, sourceId = grp.Key, color = color });
+                        keyset.Add(key);
+                    }
+                }
+            }
+            return new UiLayout { canvas = cfg.canvas, nodes = cfg.systems, flows = cfg.flows };
+        }
+
+        // ---------- this is there the code currently generates metric VALUES for every flow (values DO NOT come from JSON) ----------
+        [WebMethod]
+        public static List<MetricRow> GetMetrics()
+        {
+            var ui = GetLayout();
+
+            // If you keep an explicit list of keys in Config/metrics.json, we’ll ensure it contains all edges.
+            try { EnsureMetricsKeysExist(ui); } catch { /* non-fatal */ }
+
+            var rows = new List<MetricRow>();
+            foreach (var f in ui.flows)
+            {
+                string k = $"{f.from}->{f.to}->{f.sourceId}";
+                int seed = Hash(k.Replace("->", "::"));
+                var rnd = new Random(seed);
+
+                // --- Sample value generation (replace with your real number values post calculation logic) ---
+                int docExp = rnd.Next(900, 1200);
+                int docAct = docExp + rnd.Next(-15, 15);
+
+                int extExp = rnd.Next(50_000, 60_000);
+                int extAct = extExp + rnd.Next(-1500, 1500);
+
+                int tenExp = rnd.Next(10_000, 12_000);
+                int tenAct = tenExp + rnd.Next(-700, 700);
+
+                // Flags: UI uses DocumentFlag for badge color; MoneyFlag shows the icon-pls change the money icon with something better i did shortcut way maybe put $ sign lol
+                int docFlag = (docExp != docAct) ? 1 : 0;
+                int moneyFlag = (Math.Abs(extExp - extAct) > 500 || Math.Abs(tenExp - tenAct) > 300) ? 1 : 0;
+
+                rows.Add(new MetricRow
+                {
+                    key = k,
+                    DocExpected = docExp,
+                    DocActual = docAct,
+                    ExtPriceExpected = extExp,
+                    ExtPriceActual = extAct,
+                    TenderAmountExpected = tenExp,
+                    TenderAmountActual = tenAct,
+                    DocumentFlag = docFlag,
+                    MoneyFlag = moneyFlag
+                });
+            }
+            return rows;
+        }
+
+        // Keep metrics.json as an explicit list of keys
+        private static void EnsureMetricsKeysExist(UiLayout ui)
+        {
+            var path = Map("~/Config/metrics.json");
+            if (!File.Exists(path)) return;
+
+            var mf = J.Deserialize<MetricsFile>(StripComments(File.ReadAllText(path)));
+            if (mf.metrics == null) mf.metrics = new List<MetricRow>();
+            var existing = new HashSet<string>(mf.metrics.Select(m => m.key));
+
+            bool added = false;
+            foreach (var f in ui.flows)
+            {
+                string k = $"{f.from}->{f.to}->{f.sourceId}";
+                if (existing.Contains(k)) continue;
+                mf.metrics.Add(new MetricRow
+                {
+                    key = k,
+                    DocExpected = 0,
+                    DocActual = 0,
+                    ExtPriceExpected = 0,
+                    ExtPriceActual = 0,
+                    TenderAmountExpected = 0,
+                    TenderAmountActual = 0,
+                    DocumentFlag = 0,
+                    MoneyFlag = 0
+                });
+                existing.Add(k); added = true;
+            }
+            if (added && (mf.autofillMissing))
+            {
+                mf.updatedAt = DateTime.UtcNow.ToString("o");
+                File.WriteAllText(path, J.Serialize(mf));
+            }
+        }
+
+        private static int Hash(string s)
+        {
+            unchecked { int h = 23; foreach (var c in s) h = h * 31 + c; return h; }
+        }
+    }
+}
